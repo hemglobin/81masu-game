@@ -445,10 +445,16 @@ socket.addEventListener("message", (event) => {
         redFirst.textContent = "？";
         redSecond.textContent = "ーー？";
         redThird.textContent = "ーー？";
+        red4th.textContent = "ーー？";
+        red5th.textContent = "ーー？";
+        red6th.textContent = "ーー？";
 
         blueFirst.textContent = "？";
         blueSecond.textContent = "ーー？";
         blueThird.textContent = "ーー？";
+        blue4th.textContent = "ーー？";
+        blue5th.textContent = "ーー？";
+        blue6th.textContent = "ーー？";
 
         red.style.display = "none";
 

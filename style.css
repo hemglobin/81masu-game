@@ -59,11 +59,10 @@
 
 
 #goal {
-    background-color: yellow;
     position: absolute;
     top: 506px;
     left: 215px;
-    font-size: 38px;
+    width: 205px;
 }
 
 
