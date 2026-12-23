@@ -407,12 +407,12 @@ socket.addEventListener("message", (event) => {
     if (data.type === "redChooseSkill") {
 
         const point = data.point;
-        
+
         redPointNow.textContent = "ポイント：" + point + "p";
     }
 
     if (data.type === "blueChooseSkill") {
-        
+
         const point = data.point;
 
         bluePointNow.textContent = "ポイント：" + point + "p";
@@ -842,7 +842,7 @@ socket.addEventListener("message", (event) => {
     }
 
     if (data.type === "redWin") {
-        
+
         redFinish.style.display = "block";
         redResult.textContent = "YOU WIN!";
         blueFinish.style.display = "block";
@@ -853,7 +853,7 @@ socket.addEventListener("message", (event) => {
     }
 
     if (data.type === "blueWin") {
-        
+
         blueFinish.style.display = "block";
         blueResult.textContent = "YOU WIN!";
         redFinish.style.display = "block";
@@ -864,7 +864,7 @@ socket.addEventListener("message", (event) => {
     }
 
     if (data.type === "oneMoreStart") {
-        
+
         start = true;
 
         const redX = data.redX
@@ -879,6 +879,9 @@ socket.addEventListener("message", (event) => {
         console.log(redY);
         console.log(blueX);
         console.log(blueY);
+
+        redPointNow.textContent = "ポイント：" + 3 + "p";
+        bluePointNow.textContent = "ポイント：" + 3 + "p";
 
         blueFinish.style.display = "none";
         redFinish.style.display = "none";
@@ -998,14 +1001,14 @@ function run(redX, redY, blueX, blueY) {
 function updataButton() {
 
     console.log(player);
-    
+
     if (player === 1) {
-        
+
         red.style.display = "block";
         blue.style.display = "none";
 
     } else if (player === 2) {
-        
+
         red.style.display = "none";
         blue.style.display = "block";
 

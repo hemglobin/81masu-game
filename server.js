@@ -433,12 +433,14 @@ server.on("connection", (socket) => {
             rooms[roomId].blueSkillCount = 0;
             rooms[roomId].redClickCount = 0;
             rooms[roomId].blueClickCount = 0;
-            rooms[roomId].redDice = undefined;
-            rooms[roomId].blueDice = undefined;
-            rooms[roomId].redDiceNext = undefined;
-            rooms[roomId].blueDiceNext = undefined;
             rooms[roomId].redFinish = false;
             rooms[roomId].blueFinish = false;
+            rooms[roomId].redPoint = 3;
+            rooms[roomId].bluePoint = 3;
+            rooms[roomId].redCounter = false;
+            rooms[roomId].blueCounter = false;
+            rooms[roomId].redReverse = false;
+            rooms[roomId].blueReverse = false;
 
             console.log("ゲーム開始！");
             console.log("部屋番号：" + roomId);
@@ -593,7 +595,7 @@ server.on("connection", (socket) => {
                         } else if (rooms[roomId].blueCommands.move[2] === 3) {
 
                             rooms[roomId].blueCommands.move[2]--;
-                            
+
                         }
                     }
 
@@ -617,57 +619,57 @@ server.on("connection", (socket) => {
                         if (rooms[roomId].redCommands.move[0] === 0) {
 
                             rooms[roomId].redCommands.move[0]++;
-                            
+
                         } else if (rooms[roomId].redCommands.move[0] === 1) {
 
                             rooms[roomId].redCommands.move[0]--;
-                            
+
                         } else if (rooms[roomId].redCommands.move[0] === 2) {
 
                             rooms[roomId].redCommands.move[0]++;
-                            
+
                         } else if (rooms[roomId].redCommands.move[0] === 3) {
 
                             rooms[roomId].redCommands.move[0]--;
-                            
+
                         }
 
                         if (rooms[roomId].redCommands.move[1] === 0) {
 
                             rooms[roomId].redCommands.move[1]++;
-                            
+
                         } else if (rooms[roomId].redCommands.move[1] === 1) {
 
                             rooms[roomId].redCommands.move[1]--;
-                            
+
                         } else if (rooms[roomId].redCommands.move[1] === 2) {
 
                             rooms[roomId].redCommands.move[1]++;
-                            
+
                         } else if (rooms[roomId].redCommands.move[1] === 3) {
 
                             rooms[roomId].redCommands.move[1]--;
-                            
+
                         }
 
                         if (rooms[roomId].redCommands.move[2] === 0) {
 
                             rooms[roomId].redCommands.move[2]++;
-                            
+
                         } else if (rooms[roomId].redCommands.move[2] === 1) {
 
                             rooms[roomId].redCommands.move[2]--;
-                            
+
                         } else if (rooms[roomId].redCommands.move[2] === 2) {
 
                             rooms[roomId].redCommands.move[2]++;
-                            
+
                         } else if (rooms[roomId].redCommands.move[2] === 3) {
 
                             rooms[roomId].redCommands.move[2]--;
-                            
+
                         }
-                        
+
                     }
 
                     redMove(roomId);
@@ -762,13 +764,15 @@ server.on("connection", (socket) => {
 
     function redMove(roomId) {
 
-        const commands = rooms[roomId].redCommands.move;
+        const commands = rooms[roomId].redCommands;
+        const redPos = rooms[roomId].redPosition;
+        const bluePos = rooms[roomId].bluePosition;
 
         console.log(rooms[roomId].redDice + "回！");
 
         setTimeout(() => {
 
-            if (commands.length === 0) {
+            if (commands.move.length === 0) {
 
                 rooms[roomId].redCommands.move = [];
 
@@ -782,25 +786,25 @@ server.on("connection", (socket) => {
                 console.log("ooooo")
             }
 
-            if (commands[0] === 0) {
+            if (commands.move[0] === 0) {
 
                 console.log("1回目：赤上に移動！");
 
                 redOneUp(roomId);
 
-            } else if (commands[0] === 1) {
+            } else if (commands.move[0] === 1) {
 
                 console.log("１回目：赤下に移動！");
 
                 redOneDown(roomId);
 
-            } else if (commands[0] === 2) {
+            } else if (commands.move[0] === 2) {
 
                 console.log("１回目：赤左に移動！");
 
                 redOneLeft(roomId);
 
-            } else if (commands[0] === 3) {
+            } else if (commands.move[0] === 3) {
 
                 console.log("１回目：赤右に移動！");
 
@@ -808,7 +812,7 @@ server.on("connection", (socket) => {
 
             }
 
-            if (commands.length === 1) {
+            if (commands.move.length === 1) {
 
                 rooms[roomId].redCommands.move = [];
 
@@ -822,29 +826,35 @@ server.on("connection", (socket) => {
 
         }, 1000);
 
-
-
         setTimeout(() => {
 
-            if (commands[1] === 0) {
+            if (redPos.x === bluePos.x && redPos.y === bluePos.y) {
+
+                commands.move = [];
+
+                console.log("赤", commands);
+
+            }
+
+            if (commands.move[1] === 0) {
 
                 console.log("２回目：赤上に移動！");
 
                 redOneUp(roomId);
 
-            } else if (commands[1] === 1) {
+            } else if (commands.move[1] === 1) {
 
                 console.log("２回目：赤下に移動！");
 
                 redOneDown(roomId);
 
-            } else if (commands[1] === 2) {
+            } else if (commands.move[1] === 2) {
 
                 console.log("２回目：赤左に移動！");
 
                 redOneLeft(roomId);
 
-            } else if (commands[1] === 3) {
+            } else if (commands.move[1] === 3) {
 
                 console.log("２回目：赤右に移動！");
 
@@ -852,7 +862,7 @@ server.on("connection", (socket) => {
 
             }
 
-            if (commands.length === 2) {
+            if (commands.move.length === 2) {
 
                 rooms[roomId].redCommands.move = [];
 
@@ -868,25 +878,33 @@ server.on("connection", (socket) => {
 
         setTimeout(() => {
 
-            if (commands[2] === 0) {
+            if (redPos.x === bluePos.x && redPos.y === bluePos.y) {
+
+                commands.move = [];
+
+                console.log("赤", commands);
+
+            }
+
+            if (commands.move[2] === 0) {
 
                 console.log("３回目：赤上に移動！");
 
                 redOneUp(roomId);
 
-            } else if (commands[2] === 1) {
+            } else if (commands.move[2] === 1) {
 
                 console.log("３回目：赤下に移動！");
 
                 redOneDown(roomId);
 
-            } else if (commands[2] === 2) {
+            } else if (commands.move[2] === 2) {
 
                 console.log("３回目：赤左に移動！");
 
                 redOneLeft(roomId);
 
-            } else if (commands[2] === 3) {
+            } else if (commands.move[2] === 3) {
 
                 console.log("３回目：赤右に移動！");
 
@@ -894,7 +912,7 @@ server.on("connection", (socket) => {
 
             }
 
-            if (commands.length === 3) {
+            if (commands.move.length === 3) {
 
                 rooms[roomId].redCommands.move = [];
 
@@ -910,25 +928,33 @@ server.on("connection", (socket) => {
 
         setTimeout(() => {
 
-            if (commands[3] === 0) {
+            if (redPos.x === bluePos.x && redPos.y === bluePos.y) {
+
+                commands.move = [];
+
+                console.log("赤", commands);
+
+            }
+
+            if (commands.move[3] === 0) {
 
                 console.log("４回目：赤上に移動！");
 
                 redOneUp(roomId);
 
-            } else if (commands[3] === 1) {
+            } else if (commands.move[3] === 1) {
 
                 console.log("４回目：赤下に移動！");
 
                 redOneDown(roomId);
 
-            } else if (commands[3] === 2) {
+            } else if (commands.move[3] === 2) {
 
                 console.log("４回目：赤左に移動！");
 
                 redOneLeft(roomId);
 
-            } else if (commands[3] === 3) {
+            } else if (commands.move[3] === 3) {
 
                 console.log("４回目：赤右に移動！");
 
@@ -936,7 +962,7 @@ server.on("connection", (socket) => {
 
             }
 
-            if (commands.length === 4) {
+            if (commands.move.length === 4) {
 
                 rooms[roomId].redCommands.move = [];
 
@@ -952,25 +978,33 @@ server.on("connection", (socket) => {
 
         setTimeout(() => {
 
-            if (commands[4] === 0) {
+            if (redPos.x === bluePos.x && redPos.y === bluePos.y) {
+
+                commands.move = [];
+
+                console.log("赤", commands);
+
+            }
+
+            if (commands.move[4] === 0) {
 
                 console.log("５回目：赤上に移動！");
 
                 redOneUp(roomId);
 
-            } else if (commands[4] === 1) {
+            } else if (commands.move[4] === 1) {
 
                 console.log("５回目：赤下に移動！");
 
                 redOneDown(roomId);
 
-            } else if (commands[4] === 2) {
+            } else if (commands.move[4] === 2) {
 
                 console.log("５回目：赤左に移動！");
 
                 redOneLeft(roomId);
 
-            } else if (commands[4] === 3) {
+            } else if (commands.move[4] === 3) {
 
                 console.log("５回目：赤右に移動！");
 
@@ -978,7 +1012,7 @@ server.on("connection", (socket) => {
 
             }
 
-            if (commands.length === 5) {
+            if (commands.move.length === 5) {
 
                 rooms[roomId].redCommands.move = [];
 
@@ -994,25 +1028,33 @@ server.on("connection", (socket) => {
 
         setTimeout(() => {
 
-            if (commands[5] === 0) {
+            if (redPos.x === bluePos.x && redPos.y === bluePos.y) {
+
+                commands.move = [];
+
+                console.log("赤", commands);
+
+            }
+
+            if (commands.move[5] === 0) {
 
                 console.log("６回目：赤上に移動！");
 
                 redOneUp(roomId);
 
-            } else if (commands[5] === 1) {
+            } else if (commands.move[5] === 1) {
 
                 console.log("６回目：赤下に移動！");
 
                 redOneDown(roomId);
 
-            } else if (commands[5] === 2) {
+            } else if (commands.move[5] === 2) {
 
                 console.log("６回目：赤左に移動！");
 
                 redOneLeft(roomId);
 
-            } else if (commands[5] === 3) {
+            } else if (commands.move[5] === 3) {
 
                 console.log("６回目：赤右に移動！");
 
@@ -1020,7 +1062,7 @@ server.on("connection", (socket) => {
 
             }
 
-            if (commands.length === 6) {
+            if (commands.move.length === 6) {
 
                 rooms[roomId].redCommands.move = [];
 
@@ -1042,13 +1084,13 @@ server.on("connection", (socket) => {
 
     function blueMove(roomId) {
 
-        const commands = rooms[roomId].blueCommands.move;
+        const commands = rooms[roomId].blueCommands;
         const redPosition = rooms[roomId].redPosition;
         const bluePosition = rooms[roomId].bluePosition;
 
         setTimeout(() => {
 
-            if (commands.length === 0) {
+            if (commands.move.length === 0) {
 
                 rooms[roomId].blueCommands.move = [];
 
@@ -1062,25 +1104,25 @@ server.on("connection", (socket) => {
                 console.log("ooooo")
             }
 
-            if (commands[0] === 0) {
+            if (commands.move[0] === 0) {
 
                 console.log("1回目：青上に移動！");
 
                 blueOneUp(roomId);
 
-            } else if (commands[0] === 1) {
+            } else if (commands.move[0] === 1) {
 
                 console.log("１回目：青下に移動！");
 
                 blueOneDown(roomId);
 
-            } else if (commands[0] === 2) {
+            } else if (commands.move[0] === 2) {
 
                 console.log("１回目：青左に移動！");
 
                 blueOneLeft(roomId);
 
-            } else if (commands[0] === 3) {
+            } else if (commands.move[0] === 3) {
 
                 console.log("１回目：青右に移動！");
 
@@ -1089,10 +1131,14 @@ server.on("connection", (socket) => {
             }
 
             if (redPosition.x === bluePosition.x && redPosition.y === bluePosition.y) {
-                redWin(roomId)
+                redWin(roomId);
+
+                commands.move = [];
+
+                console.log("青", commands);
             }
 
-            if (commands.length === 1) {
+            if (commands.move.length === 1) {
 
                 rooms[roomId].blueCommands.move = [];
 
@@ -1108,25 +1154,25 @@ server.on("connection", (socket) => {
 
         setTimeout(() => {
 
-            if (commands[1] === 0) {
+            if (commands.move[1] === 0) {
 
                 console.log("２回目：青上に移動！");
 
                 blueOneUp(roomId);
 
-            } else if (commands[1] === 1) {
+            } else if (commands.move[1] === 1) {
 
                 console.log("２回目：青下に移動！");
 
                 blueOneDown(roomId);
 
-            } else if (commands[1] === 2) {
+            } else if (commands.move[1] === 2) {
 
                 console.log("２回目：青左に移動！");
 
                 blueOneLeft(roomId);
 
-            } else if (commands[1] === 3) {
+            } else if (commands.move[1] === 3) {
 
                 console.log("２回目：青右に移動！");
 
@@ -1135,10 +1181,14 @@ server.on("connection", (socket) => {
             }
 
             if (redPosition.x === bluePosition.x && redPosition.y === bluePosition.y) {
-                redWin(roomId)
+                redWin(roomId);
+
+                commands.move = [];
+
+                console.log("青", commands);
             }
 
-            if (commands.length === 2) {
+            if (commands.move.length === 2) {
 
                 rooms[roomId].blueCommands.move = [];
 
@@ -1154,25 +1204,25 @@ server.on("connection", (socket) => {
 
         setTimeout(() => {
 
-            if (commands[2] === 0) {
+            if (commands.move[2] === 0) {
 
                 console.log("３回目：青上に移動！");
 
                 blueOneUp(roomId);
 
-            } else if (commands[2] === 1) {
+            } else if (commands.move[2] === 1) {
 
                 console.log("３回目：青下に移動！");
 
                 blueOneDown(roomId);
 
-            } else if (commands[2] === 2) {
+            } else if (commands.move[2] === 2) {
 
                 console.log("３回目：青左に移動！");
 
                 blueOneLeft(roomId);
 
-            } else if (commands[2] === 3) {
+            } else if (commands.move[2] === 3) {
 
                 console.log("３回目：青右に移動！");
 
@@ -1181,10 +1231,14 @@ server.on("connection", (socket) => {
             }
 
             if (redPosition.x === bluePosition.x && redPosition.y === bluePosition.y) {
-                redWin(roomId)
+                redWin(roomId);
+
+                commands.move = [];
+
+                console.log(commands);
             }
 
-            if (commands.length === 3) {
+            if (commands.move.length === 3) {
 
                 rooms[roomId].blueCommands.move = [];
 
@@ -1200,25 +1254,25 @@ server.on("connection", (socket) => {
 
         setTimeout(() => {
 
-            if (commands[3] === 0) {
+            if (commands.move[3] === 0) {
 
                 console.log("４回目：青上に移動！");
 
                 blueOneUp(roomId);
 
-            } else if (commands[3] === 1) {
+            } else if (commands.move[3] === 1) {
 
                 console.log("４回目：青下に移動！");
 
                 blueOneDown(roomId);
 
-            } else if (commands[3] === 2) {
+            } else if (commands.move[3] === 2) {
 
                 console.log("４回目：青左に移動！");
 
                 blueOneLeft(roomId);
 
-            } else if (commands[3] === 3) {
+            } else if (commands.move[3] === 3) {
 
                 console.log("４回目：青右に移動！");
 
@@ -1227,10 +1281,14 @@ server.on("connection", (socket) => {
             }
 
             if (redPosition.x === bluePosition.x && redPosition.y === bluePosition.y) {
-                redWin(roomId)
+                redWin(roomId);
+
+                commands.move = [];
+
+                console.log("青", commands);
             }
 
-            if (commands.length === 4) {
+            if (commands.move.length === 4) {
 
                 rooms[roomId].blueCommands.move = [];
 
@@ -1246,25 +1304,25 @@ server.on("connection", (socket) => {
 
         setTimeout(() => {
 
-            if (commands[4] === 0) {
+            if (commands.move[4] === 0) {
 
                 console.log("５回目：青上に移動！");
 
                 blueOneUp(roomId);
 
-            } else if (commands[4] === 1) {
+            } else if (commands.move[4] === 1) {
 
                 console.log("５回目：青下に移動！");
 
                 blueOneDown(roomId);
 
-            } else if (commands[4] === 2) {
+            } else if (commands.move[4] === 2) {
 
                 console.log("５回目：青左に移動！");
 
                 blueOneLeft(roomId);
 
-            } else if (commands[4] === 3) {
+            } else if (commands.move[4] === 3) {
 
                 console.log("５回目：青右に移動！");
 
@@ -1273,10 +1331,14 @@ server.on("connection", (socket) => {
             }
 
             if (redPosition.x === bluePosition.x && redPosition.y === bluePosition.y) {
-                redWin(roomId)
+                redWin(roomId);
+
+                commands.move = [];
+
+                console.log("青", commands);
             }
 
-            if (commands.length === 5) {
+            if (commands.move.length === 5) {
 
                 rooms[roomId].blueCommands.move = [];
 
@@ -1285,32 +1347,32 @@ server.on("connection", (socket) => {
 
                 rooms[roomId].blueFinish = true;
 
-                commandStart(roomId)
+                commandStart(roomId);
             }
 
         }, 5000);
 
         setTimeout(() => {
 
-            if (commands[5] === 0) {
+            if (commands.move[5] === 0) {
 
                 console.log("６回目：青上に移動！");
 
                 blueOneUp(roomId);
 
-            } else if (commands[5] === 1) {
+            } else if (commands.move[5] === 1) {
 
                 console.log("６回目：青下に移動！");
 
                 blueOneDown(roomId);
 
-            } else if (commands[5] === 2) {
+            } else if (commands.move[5] === 2) {
 
                 console.log("６回目：青左に移動！");
 
                 blueOneLeft(roomId);
 
-            } else if (commands[5] === 3) {
+            } else if (commands.move[5] === 3) {
 
                 console.log("６回目：青右に移動！");
 
@@ -1319,10 +1381,10 @@ server.on("connection", (socket) => {
             }
 
             if (redPosition.x === bluePosition.x && redPosition.y === bluePosition.y) {
-                redWin(roomId)
+                redWin(roomId);
             }
 
-            if (commands.length === 6) {
+            if (commands.move.length === 6) {
 
                 rooms[roomId].blueCommands.move = [];
 
@@ -1331,7 +1393,7 @@ server.on("connection", (socket) => {
 
                 rooms[roomId].blueFinish = true;
 
-                commandStart(roomId)
+                commandStart(roomId);
             }
 
         }, 6000);
@@ -1577,6 +1639,10 @@ server.on("connection", (socket) => {
 
             console.log("redWin");
 
+            rooms[roomId].gameAfter = true;
+
+            console.log("gameAfter:" + rooms[roomId].gameAfter);
+
             rooms[roomId].player.forEach((player) => {
 
                 player.send(JSON.stringify({
@@ -1607,6 +1673,10 @@ server.on("connection", (socket) => {
         if (rooms[roomId].redCounter !== true && rooms[roomId].blueCounter !== true) {
 
             console.log("blueWin");
+
+            rooms[roomId].gameAfter = true;
+
+            console.log("gameAfter:" + rooms[roomId].gameAfter);
 
             rooms[roomId].player.forEach((player) => {
 
