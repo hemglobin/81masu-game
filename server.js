@@ -1771,6 +1771,8 @@ server.on("connection", (socket) => {
 
                 console.log(rooms[roomId].redCounter);
 
+                rooms[roomId].redSkillCount = 1;
+
             } else if (skill === 2) {
 
                 console.log("リバース発動！");
@@ -1778,6 +1780,8 @@ server.on("connection", (socket) => {
                 rooms[roomId].redReverse = true;
 
                 console.log(rooms[roomId].redReverse);
+
+                rooms[roomId].redSkillCount = 1;
             }
 
         }, 2500)
@@ -1848,6 +1852,8 @@ server.on("connection", (socket) => {
 
                 console.log(rooms[roomId].blueCounter);
 
+                rooms[roomId].blueSkillCount = 1;
+
             } else if (skill === 2) {
 
                 console.log("リバース発動！");
@@ -1855,6 +1861,8 @@ server.on("connection", (socket) => {
                 rooms[roomId].blueReverse = true;
 
                 console.log(rooms[roomId].blueReverse);
+
+                rooms[roomId].blueSkillCount = 1;
             }
 
             rooms[roomId].blueFinish = true;
