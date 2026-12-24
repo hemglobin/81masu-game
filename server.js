@@ -703,7 +703,9 @@ server.on("connection", (socket) => {
 
                 rooms[roomId].redPoint = 6;
 
-            } else if (rooms[roomId].bluePoint > 6) {
+            }
+            
+            if (rooms[roomId].bluePoint > 6) {
 
                 rooms[roomId].bluePoint = 6;
 
