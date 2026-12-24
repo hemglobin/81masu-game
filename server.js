@@ -750,6 +750,12 @@ server.on("connection", (socket) => {
                 rooms[roomId].redFinish = false;
                 rooms[roomId].blueFinish = false;
 
+                rooms[roomId].redCounter = false;
+                rooms[roomId].blueCounter = false;
+
+                rooms[roomId].blueReverse = false;
+                rooms[roomId].redReverse = false;
+
             }
         }, 300)
 
@@ -830,6 +836,8 @@ server.on("connection", (socket) => {
 
             if (redPos.x === bluePos.x && redPos.y === bluePos.y) {
 
+                redWin(roomId);
+
                 commands.move = [];
 
                 console.log("赤", commands);
@@ -879,6 +887,8 @@ server.on("connection", (socket) => {
         setTimeout(() => {
 
             if (redPos.x === bluePos.x && redPos.y === bluePos.y) {
+
+                redWin(roomId);
 
                 commands.move = [];
 
@@ -930,6 +940,8 @@ server.on("connection", (socket) => {
 
             if (redPos.x === bluePos.x && redPos.y === bluePos.y) {
 
+                redWin(roomId);
+
                 commands.move = [];
 
                 console.log("赤", commands);
@@ -980,6 +992,8 @@ server.on("connection", (socket) => {
 
             if (redPos.x === bluePos.x && redPos.y === bluePos.y) {
 
+                redWin(roomId);
+
                 commands.move = [];
 
                 console.log("赤", commands);
@@ -1029,6 +1043,8 @@ server.on("connection", (socket) => {
         setTimeout(() => {
 
             if (redPos.x === bluePos.x && redPos.y === bluePos.y) {
+
+                redWin(roomId);
 
                 commands.move = [];
 
@@ -1131,6 +1147,7 @@ server.on("connection", (socket) => {
             }
 
             if (redPosition.x === bluePosition.x && redPosition.y === bluePosition.y) {
+
                 redWin(roomId);
 
                 commands.move = [];
@@ -1181,6 +1198,7 @@ server.on("connection", (socket) => {
             }
 
             if (redPosition.x === bluePosition.x && redPosition.y === bluePosition.y) {
+
                 redWin(roomId);
 
                 commands.move = [];
@@ -1231,6 +1249,7 @@ server.on("connection", (socket) => {
             }
 
             if (redPosition.x === bluePosition.x && redPosition.y === bluePosition.y) {
+
                 redWin(roomId);
 
                 commands.move = [];
@@ -1281,6 +1300,7 @@ server.on("connection", (socket) => {
             }
 
             if (redPosition.x === bluePosition.x && redPosition.y === bluePosition.y) {
+
                 redWin(roomId);
 
                 commands.move = [];
@@ -1331,6 +1351,7 @@ server.on("connection", (socket) => {
             }
 
             if (redPosition.x === bluePosition.x && redPosition.y === bluePosition.y) {
+
                 redWin(roomId);
 
                 commands.move = [];
@@ -1381,6 +1402,7 @@ server.on("connection", (socket) => {
             }
 
             if (redPosition.x === bluePosition.x && redPosition.y === bluePosition.y) {
+
                 redWin(roomId);
             }
 
@@ -1631,17 +1653,15 @@ server.on("connection", (socket) => {
 
     }
 
-    function redWin(roomId) {
+    function redWin(roomId, playerColor) {
 
         console.log("赤が青を捕まえました！");
+
+
 
         if (rooms[roomId].redCounter !== true && rooms[roomId].blueCounter !== true) {
 
             console.log("redWin");
-
-            rooms[roomId].gameAfter = true;
-
-            console.log("gameAfter:" + rooms[roomId].gameAfter);
 
             rooms[roomId].player.forEach((player) => {
 
@@ -1673,10 +1693,6 @@ server.on("connection", (socket) => {
         if (rooms[roomId].redCounter !== true && rooms[roomId].blueCounter !== true) {
 
             console.log("blueWin");
-
-            rooms[roomId].gameAfter = true;
-
-            console.log("gameAfter:" + rooms[roomId].gameAfter);
 
             rooms[roomId].player.forEach((player) => {
 
