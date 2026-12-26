@@ -32,14 +32,7 @@
 
             <p>青操作（逃げ切る）</p>
 
-            <div id="blueCommands">
-                <div id="blueFirst"></div>
-                <div id="blueSecond"></div>
-                <div id="blueThird"></div>
-                <div id="blue4th"></div>
-                <div id="blue5th"></div>
-                <div id="blue6th"></div>
-            </div>
+            <div id="blueCommands"></div>
 
             <operation id="blueOperation">
 
@@ -63,6 +56,8 @@
 
                 <div id="blueResult"></div>
 
+                <div id="blueWins">0-0</div>
+
             </div>
 
         </blue>
@@ -75,16 +70,9 @@
 
             <p>赤操作（捕まえる）</p>
 
-            <div id="redCommands">
-                <div id="redFirst"></div>
-                <div id="redSecond"></div>
-                <div id="redThird"></div>
-                <div id="red4th"></div>
-                <div id="red5th"></div>
-                <div id="red6th"></div>
-            </div>
+            <div id="redCommands"></div>
 
-            <operation>
+            <operation id="redOperation">
 
                 <button type="button" id="redUp">上１</button>
 
@@ -106,9 +94,13 @@
 
                 <div id="redResult"></div>
 
-                <button id="oneMore">つづける</button>
+                <div id="redWins">0-0</div>
+
+                
 
             </div>
+
+            <button id="oneMore" style="display: none;">つづける</button>
 
         </red>
 

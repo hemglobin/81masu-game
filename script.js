@@ -128,19 +128,19 @@ socket.addEventListener("message", (event) => {
 
             if (command === 0) {
 
-                redFirst.textContent = "１回目：上 "
+                redFirst = "１回目：上 "
 
             } else if (command === 1) {
 
-                redFirst.textContent = "１回目：下 "
+                redFirst = "１回目：下 "
 
             } else if (command === 2) {
 
-                redFirst.textContent = "１回目：左 "
+                redFirst = "１回目：左 "
 
             } else if (command === 3) {
 
-                redFirst.textContent = "１回目：右 "
+                redFirst = "１回目：右 "
 
             }
         }
@@ -151,19 +151,19 @@ socket.addEventListener("message", (event) => {
 
             if (command === 0) {
 
-                redSecond.textContent = "ーー２回目：上 "
+                redSecond = "ーー２回目：上 "
 
             } else if (command === 1) {
 
-                redSecond.textContent = "ーー２回目：下 "
+                redSecond = "ーー２回目：下 "
 
             } else if (command === 2) {
 
-                redSecond.textContent = "ーー２回目：左 "
+                redSecond = "ーー２回目：左 "
 
             } else if (command === 3) {
 
-                redSecond.textContent = "ーー２回目：右 "
+                redSecond = "ーー２回目：右 "
 
             }
         }
@@ -174,19 +174,19 @@ socket.addEventListener("message", (event) => {
 
             if (command === 0) {
 
-                redThird.textContent = "ーー３回目：上 "
+                redThird = "ーー３回目：上 "
 
             } else if (command === 1) {
 
-                redThird.textContent = "ーー３回目：下 "
+                redThird = "ーー３回目：下 "
 
             } else if (command === 2) {
 
-                redThird.textContent = "ーー３回目：左 "
+                redThird = "ーー３回目：左 "
 
             } else if (command === 3) {
 
-                redThird.textContent = "ーー３回目：右 "
+                redThird = "ーー３回目：右 "
 
             }
         }
@@ -195,19 +195,19 @@ socket.addEventListener("message", (event) => {
 
             if (command === 0) {
 
-                red4th.textContent = "ーー４回目：上"
+                red4th = "ーー４回目：上"
 
             } else if (command === 1) {
 
-                red4th.textContent = "ーー４回目：下"
+                red4th = "ーー４回目：下"
 
             } else if (command === 2) {
 
-                red4th.textContent = "ーー４回目：左"
+                red4th = "ーー４回目：左"
 
             } else if (command === 3) {
 
-                red4th.textContent = "ーー４回目：右"
+                red4th = "ーー４回目：右"
 
             }
         }
@@ -216,19 +216,19 @@ socket.addEventListener("message", (event) => {
 
             if (command === 0) {
 
-                red5th.textContent = "ーー５回目：上"
+                red5th = "ーー５回目：上"
 
             } else if (command === 1) {
 
-                red5th.textContent = "ーー５回目：下"
+                red5th = "ーー５回目：下"
 
             } else if (command === 2) {
 
-                red5th.textContent = "ーー５回目：左"
+                red5th = "ーー５回目：左"
 
             } else if (command === 3) {
 
-                red5th.textContent = "ーー５回目：右"
+                red5th = "ーー５回目：右"
 
             }
         }
@@ -237,22 +237,24 @@ socket.addEventListener("message", (event) => {
 
             if (command === 0) {
 
-                red6th.textContent = "ーー６回目：上"
+                red6th = "ーー６回目：上"
 
             } else if (command === 1) {
 
-                red6th.textContent = "ーー６回目：下"
+                red6th = "ーー６回目：下"
 
             } else if (command === 2) {
 
-                red6th.textContent = "ーー６回目：左"
+                red6th = "ーー６回目：左"
 
             } else if (command === 3) {
 
-                red6th.textContent = "ーー６回目：右"
+                red6th = "ーー６回目：右"
 
             }
         }
+
+        redCommands.textContent = redFirst + redSecond + redThird + red4th + red5th + red6th;
     }
 
     if (data.type === "blueChoose") {
@@ -273,19 +275,19 @@ socket.addEventListener("message", (event) => {
 
             if (command === 0) {
 
-                blueFirst.textContent = "１回目：上"
+                blueFirst = "１回目：上"
 
             } else if (command === 1) {
 
-                blueFirst.textContent = "１回目：下"
+                blueFirst = "１回目：下"
 
             } else if (command === 2) {
 
-                blueFirst.textContent = "１回目：左"
+                blueFirst = "１回目：左"
 
             } else if (command === 3) {
 
-                blueFirst.textContent = "１回目：右"
+                blueFirst = "１回目：右"
 
             }
         }
@@ -294,19 +296,19 @@ socket.addEventListener("message", (event) => {
 
             if (command === 0) {
 
-                blueSecond.textContent = "ーー２回目：上"
+                blueSecond = "ーー２回目：上"
 
             } else if (command === 1) {
 
-                blueSecond.textContent = "ーー２回目：下"
+                blueSecond = "ーー２回目：下"
 
             } else if (command === 2) {
 
-                blueSecond.textContent = "ーー２回目：左"
+                blueSecond = "ーー２回目：左"
 
             } else if (command === 3) {
 
-                blueSecond.textContent = "ーー２回目：右"
+                blueSecond = "ーー２回目：右"
 
             }
         }
@@ -315,19 +317,19 @@ socket.addEventListener("message", (event) => {
 
             if (command === 0) {
 
-                blueThird.textContent = "ーー３回目：上"
+                blueThird = "ーー３回目：上"
 
             } else if (command === 1) {
 
-                blueThird.textContent = "ーー３回目：下"
+                blueThird = "ーー３回目：下"
 
             } else if (command === 2) {
 
-                blueThird.textContent = "ーー３回目：左"
+                blueThird = "ーー３回目：左"
 
             } else if (command === 3) {
 
-                blueThird.textContent = "ーー３回目：右"
+                blueThird = "ーー３回目：右"
 
             }
         }
@@ -338,19 +340,19 @@ socket.addEventListener("message", (event) => {
 
             if (command === 0) {
 
-                blue4th.textContent = "ーー４回目：上"
+                blue4th = "ーー４回目：上"
 
             } else if (command === 1) {
 
-                blue4th.textContent = "ーー４回目：下"
+                blue4th = "ーー４回目：下"
 
             } else if (command === 2) {
 
-                blue4th.textContent = "ーー４回目：左"
+                blue4th = "ーー４回目：左"
 
             } else if (command === 3) {
 
-                blue4th.textContent = "ーー４回目：右"
+                blue4th = "ーー４回目：右"
 
             }
         }
@@ -361,19 +363,19 @@ socket.addEventListener("message", (event) => {
 
             if (command === 0) {
 
-                blue5th.textContent = "ーー５回目：上"
+                blue5th = "ーー５回目：上"
 
             } else if (command === 1) {
 
-                blue5th.textContent = "ーー５回目：下"
+                blue5th = "ーー５回目：下"
 
             } else if (command === 2) {
 
-                blue5th.textContent = "ーー５回目：左"
+                blue5th = "ーー５回目：左"
 
             } else if (command === 3) {
 
-                blue5th.textContent = "ーー５回目：右"
+                blue5th = "ーー５回目：右"
 
             }
         }
@@ -384,23 +386,24 @@ socket.addEventListener("message", (event) => {
 
             if (command === 0) {
 
-                blue6th.textContent = "ーー６回目：上"
+                blue6th = "ーー６回目：上"
 
             } else if (command === 1) {
 
-                blue6th.textContent = "ーー６回目：下"
+                blue6th = "ーー６回目：下"
 
             } else if (command === 2) {
 
-                blue6th.textContent = "ーー６回目：左"
+                blue6th = "ーー６回目：左"
 
             } else if (command === 3) {
 
-                blue6th.textContent = "ーー６回目：右"
+                blue6th = "ーー６回目：右"
 
             }
         }
 
+        blueCommands.textContent = blueFirst + blueSecond + blueThird + blue4th + blue5th + blue6th;
 
     }
 
@@ -431,30 +434,26 @@ socket.addEventListener("message", (event) => {
         redPointNow.textContent = "ポイント：" + redPoint + "p";
         bluePointNow.textContent = "ポイント：" + bluePoint + "p";
 
-        red.style.display = "block";
-
-        blue.style.display = "block";
-
-        updataButton();
+        updataButton(false);
     }
 
     if (data.type === "commandFinish") {
 
         console.log("move start!");
 
-        redFirst.textContent = "？";
-        redSecond.textContent = "ーー？";
-        redThird.textContent = "ーー？";
-        red4th.textContent = "ーー？";
-        red5th.textContent = "ーー？";
-        red6th.textContent = "ーー？";
+        redFirst = "";
+        redSecond = "";
+        redThird = "";
+        red4th = "";
+        red5th = "";
+        red6th = "";
 
-        blueFirst.textContent = "？";
-        blueSecond.textContent = "ーー？";
-        blueThird.textContent = "ーー？";
-        blue4th.textContent = "ーー？";
-        blue5th.textContent = "ーー？";
-        blue6th.textContent = "ーー？";
+        blueFirst = "";
+        blueSecond = "";
+        blueThird = "";
+        blue4th = "";
+        blue5th = "";
+        blue6th = "";
 
         red.style.display = "none";
 
@@ -735,131 +734,101 @@ socket.addEventListener("message", (event) => {
         }, 2000);
     }
 
-    if (data.type === "redDiceResult") {
-
-        const dice = data.dice;
-
-        console.log("サイコロの結果：" + dice);
-
-        diceResult.style.display = "block";
-
-        diceResult.textContent = dice + "回！";
-
-        setTimeout(() => {
-
-            redFirst.style.display = "none";
-            redSecond.style.display = "none";
-            redThird.style.display = "none";
-            red4th.style.display = "none";
-            red5th.style.display = "none";
-            red6th.style.display = "none";
-
-            if (dice >= 1) {
-
-                redFirst.style.display = "block";
-
-                if (dice >= 2) {
-
-                    redSecond.style.display = "block";
-
-                    if (dice >= 3) {
-
-                        redThird.style.display = "block";
-
-                        if (dice >= 4) {
-
-                            red4th.style.display = "block";
-
-                            if (dice >= 5) {
-
-                                red5th.style.display = "block";
-
-                                if (dice === 6) {
-
-                                    red6th.style.display = "block";
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-
-            diceResult.style.display = "none";
-        }, 1200);
-    }
-
-    if (data.type === "blueDiceResult") {
-
-        const dice = data.dice;
-
-        console.log("サイコロの結果：" + dice);
-
-        diceResult.style.display = "block";
-
-        diceResult.textContent = dice + "回！";
-
-        setTimeout(() => {
-
-            blueFirst.style.display = "none";
-            blueSecond.style.display = "none";
-            blueThird.style.display = "none";
-            blue4th.style.display = "none";
-            blue5th.style.display = "none";
-            blue6th.style.display = "none";
-
-            if (dice >= 1) {
-
-                blueFirst.style.display = "block";
-
-                if (dice >= 2) {
-
-                    blueSecond.style.display = "block";
-
-                    if (dice >= 3) {
-
-                        blueThird.style.display = "block";
-
-                        if (dice >= 4) {
-
-                            blue4th.style.display = "block";
-
-                            if (dice >= 5) {
-
-                                blue5th.style.display = "block";
-
-                                if (dice === 6) {
-
-                                    blue6th.style.display = "block";
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-
-            diceResult.style.display = "none";
-        }, 1200);
-    }
-
     if (data.type === "redWin") {
+
+        const redWinNumber = data.redWinNumber;
+        const blueWinNumber = data.blueWinNumber;
+
+        redWins.textContent = redWinNumber + " - " + blueWinNumber;
+
+        blueWins.textContent = blueWinNumber + " - " + redWinNumber;
 
         redFinish.style.display = "block";
         redResult.textContent = "YOU WIN!";
         blueFinish.style.display = "block";
         blueResult.textContent = "YOU LOSE...";
 
-        updataButton();
+
+
+        updataButton(true);
+
+        setTimeout(() => {
+
+            socket.send(JSON.stringify({
+                type: "oneMore"
+            }));
+
+        }, 5000);
 
     }
 
     if (data.type === "blueWin") {
+
+        const blueWinNumber = data.blueWinNumber;
+        const redWinNumber = data.redWinNumber;
+
+        redWins.textContent = redWinNumber + " - " + blueWinNumber;
+
+        blueWins.textContent = blueWinNumber + " - " + redWinNumber;
 
         blueFinish.style.display = "block";
         blueResult.textContent = "YOU WIN!";
         redFinish.style.display = "block";
         redResult.textContent = "YOU LOSE...";
 
-        updataButton();
+        updataButton(true);
+
+        setTimeout(() => {
+
+            socket.send(JSON.stringify({
+                type: "oneMore"
+            }));
+
+        }, 5000);
+
+    }
+
+    if (data.type === "redVictory") {
+
+        const redWinNumber = data.redWinNumber;
+        const blueWinNumber = data.blueWinNumber;
+
+        redWins.textContent = redWinNumber + " - " + blueWinNumber;
+
+        blueWins.textContent = blueWinNumber + " - " + redWinNumber;
+
+        blueFinish.style.display = "block";
+        blueResult.textContent = "YOU VICTORY!";
+        redFinish.style.display = "block";
+        redResult.textContent = "YOU DEFEAT...";
+
+        oneMore.style.display = "block";
+
+        updataButton(true);
+
+        console.log("unko");
+
+    }
+
+    if (data.type === "blueVictory") {
+
+        const blueWinNumber = data.blueWinNumber;
+        const redWinNumber = data.redWinNumber;
+
+        redWins.textContent = redWinNumber + " - " + blueWinNumber;
+
+        blueWins.textContent = blueWinNumber + " - " + redWinNumber;
+
+        blueFinish.style.display = "block";
+        blueResult.textContent = "YOU VICTORY!";
+        redFinish.style.display = "block";
+        redResult.textContent = "YOU DEFEAT...";
+
+        oneMore.style.display = "block";
+
+        updataButton(true);
+
+        console.log("unko");
 
     }
 
@@ -871,7 +840,8 @@ socket.addEventListener("message", (event) => {
         const redY = data.redY;
         const blueX = data.blueX;
         const blueY = data.blueY;
-
+        const redWinNumber = data.redWinNumber;
+        const blueWinNumber = data.blueWinNumber;
 
         run(redX, redY, blueX, blueY);
 
@@ -880,13 +850,33 @@ socket.addEventListener("message", (event) => {
         console.log(blueX);
         console.log(blueY);
 
+        redFirst = "";
+        redSecond = "";
+        redThird = "";
+        red4th = "";
+        red5th = "";
+        red6th = "";
+
+        blueFirst = "";
+        blueSecond = "";
+        blueThird = "";
+        blue4th = "";
+        blue5th = "";
+        blue6th = "";
+
+        redCommands.textContent = "";
+        blueCommands.textContent = "";
+
         redPointNow.textContent = "ポイント：" + 3 + "p";
         bluePointNow.textContent = "ポイント：" + 3 + "p";
+
+        redWins.textContent = redWinNumber;
+        blueWins.textContent = blueWinNumber;
 
         blueFinish.style.display = "none";
         redFinish.style.display = "none";
 
-        updataButton();
+        updataButton(false);
     }
 
     // if (data.type === "log") {
@@ -998,21 +988,60 @@ function run(redX, redY, blueX, blueY) {
 
 }
 
-function updataButton() {
+function updataButton(judgeWin) {
 
     console.log(player);
 
-    if (player === 1) {
+    if (judgeWin === true) {
 
-        red.style.display = "block";
-        blue.style.display = "none";
+        if (player === 1) {
 
-    } else if (player === 2) {
+            red.style.display = "block";
+            blue.style.display = "none";
 
-        red.style.display = "none";
-        blue.style.display = "block";
+            redCommands.style.display = "none";
+            redOperation.style.display = "none";
+
+        } else if (player === 2) {
+
+            red.style.display = "none";
+            blue.style.display = "block";
+
+            blueCommands.style.display = "none";
+            blueOperation.style.display = "none";
+
+        }
+
+    } else {
+
+        if (player === 1) {
+
+            red.style.display = "block";
+            blue.style.display = "none";
+
+            redCommands.style.display = "block";
+            redOperation.style.display = "block";
+
+        } else if (player === 2) {
+
+            red.style.display = "none";
+            blue.style.display = "block";
+
+            blueCommands.style.display = "block";
+            blueOperation.style.display = "block";
+
+        }
 
     }
+
+}
+
+function nextGame() {
+
+    socket.send(JSON.stringify({
+        type: "nextGame"
+    }));
+
 }
 
 const redUp = document.getElementById("redUp");
@@ -1035,31 +1064,36 @@ const blueReady = document.getElementById("blueReady");
 const red_tp = document.getElementById("red_suraimu");
 const blue_tp = document.getElementById("blue_suraimu");
 
-const redFirst = document.getElementById("redFirst");
-const redSecond = document.getElementById("redSecond");
-const redThird = document.getElementById("redThird");
-const red4th = document.getElementById("red4th");
-const red5th = document.getElementById("red5th");
-const red6th = document.getElementById("red6th");
+let redFirst = "";
+let redSecond = "";
+let redThird = "";
+let red4th = "";
+let red5th = "";
+let red6th = "";
 
 const redCommands = document.getElementById("redCommands");
 
-const blueFirst = document.getElementById("blueFirst");
-const blueSecond = document.getElementById("blueSecond");
-const blueThird = document.getElementById("blueThird");
-const blue4th = document.getElementById("blue4th");
-const blue5th = document.getElementById("blue5th");
-const blue6th = document.getElementById("blue6th");
+let blueFirst = "";
+let blueSecond = "";
+let blueThird = "";
+let blue4th = "";
+let blue5th = "";
+let blue6th = "";
 
 const blueCommands = document.getElementById("blueCommands");
 
 const red = document.getElementById("red");
 const blue = document.getElementById("blue");
 
-const diceResult = document.getElementById("diceResult");
+const redOperation = document.getElementById("redOperation");
+const blueOperation = document.getElementById("blueOperation");
 
 const redResult = document.getElementById("redResult");
 const blueResult = document.getElementById("blueResult");
+
+const redWins = document.getElementById("redWins");
+const blueWins = document.getElementById("blueWins");
+
 const oneMore = document.getElementById("oneMore");
 
 const redFinish = document.getElementById("redFinish");

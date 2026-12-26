@@ -126,6 +126,12 @@ server.on("connection", (socket) => {
 
                 redReverse: false,
                 blueReverse: false,
+
+                redWinNumber: 0,
+                blueWinNumber: 0,
+
+                redWinTrue: false,
+                blueWinTrue: false,
             };
 
             // このプレイヤーがいる部屋を記録
@@ -418,6 +424,13 @@ server.on("connection", (socket) => {
 
             const roomId = socket.roomId;
 
+            if (rooms[roomId].redWinNumber === 2 || rooms[roomId].blueWinNumber === 2) {
+
+                rooms[roomId].redWinNumber = 0;
+                rooms[roomId].blueWinNumber = 0;
+
+            }
+
             rooms[roomId].redPosition.x = 4;
             rooms[roomId].redPosition.y = 7;
             rooms[roomId].bluePosition.x = 4;
@@ -441,6 +454,9 @@ server.on("connection", (socket) => {
             rooms[roomId].blueCounter = false;
             rooms[roomId].redReverse = false;
             rooms[roomId].blueReverse = false;
+            rooms[roomId].redWinTrue = false;
+            rooms[roomId].blueWinTrue = false;
+
 
             console.log("ゲーム開始！");
             console.log("部屋番号：" + roomId);
@@ -457,14 +473,14 @@ server.on("connection", (socket) => {
                     redY: rooms[roomId].redPosition.y,
                     blueX: rooms[roomId].bluePosition.x,
                     blueY: rooms[roomId].bluePosition.y,
+                    redWinNumber: rooms[roomId].redWinNumber,
+                    blueWinNumber: rooms[roomId].blueWinNumber,
                     playerNumber: player.playerNumber
                 }));
 
             });
 
         }
-
-
 
 
 
@@ -704,7 +720,7 @@ server.on("connection", (socket) => {
                 rooms[roomId].redPoint = 6;
 
             }
-            
+
             if (rooms[roomId].bluePoint > 6) {
 
                 rooms[roomId].bluePoint = 6;
@@ -1655,34 +1671,89 @@ server.on("connection", (socket) => {
 
     }
 
-    function redWin(roomId, playerColor) {
+    function redWin(roomId) {
 
-        console.log("赤が青を捕まえました！");
+        if (rooms[roomId].redWinTrue === false) {
 
+            rooms[roomId].redWinTrue = true;
 
+            console.log("赤が青を捕まえました！");
 
-        if (rooms[roomId].redCounter !== true && rooms[roomId].blueCounter !== true) {
+            if (rooms[roomId].redCounter !== true && rooms[roomId].blueCounter !== true) {
 
-            console.log("redWin");
+                console.log("redWin");
 
-            rooms[roomId].player.forEach((player) => {
+                rooms[roomId].redWinNumber++;
 
-                player.send(JSON.stringify({
-                    type: "redWin"
-                }));
-            });
+                const redWinNumber = rooms[roomId].redWinNumber;
+                const blueWinNumber = rooms[roomId].blueWinNumber;
 
-        } else {
+                console.log("redWinNumber =", redWinNumber, "blueWinNumber =", blueWinNumber);
 
-            console.log("blueWin");
+                if (redWinNumber === 2) {
 
-            rooms[roomId].player.forEach((player) => {
+                    rooms[roomId].player.forEach((player) => {
 
-                player.send(JSON.stringify({
-                    type: "blueWin"
-                }));
+                        player.send(JSON.stringify({
+                            type: "redVictory",
+                            redWinNumber: redWinNumber,
+                            blueWinNumber: blueWinNumber
+                        }));
 
-            });
+                    });
+
+                } else {
+
+                    rooms[roomId].player.forEach((player) => {
+
+                        player.send(JSON.stringify({
+                            type: "redWin",
+                            redWinNumber: redWinNumber,
+                            blueWinNumber: blueWinNumber
+                        }));
+
+                    });
+
+                }
+
+            } else {
+
+                console.log("blueWin");
+
+                rooms[roomId].blueWinNumber++;
+
+                const blueWinNumber = rooms[roomId].blueWinNumber;
+                const redWinNumber = rooms[roomId].redWinNumber;
+
+                console.log("redWinNumber =", redWinNumber, "blueWinNumber =", blueWinNumber);
+
+                if (blueWinNumber === 2) {
+
+                    rooms[roomId].player.forEach((player) => {
+
+                        player.send(JSON.stringify({
+                            type: "blueVictory",
+                            blueWinNumber: blueWinNumber,
+                            redWinNumber: redWinNumber
+                        }));
+
+                    });
+
+                } else {
+
+                    rooms[roomId].player.forEach((player) => {
+
+                        player.send(JSON.stringify({
+                            type: "blueWin",
+                            blueWinNumber: blueWinNumber,
+                            redWinNumber: redWinNumber
+                        }));
+
+                    });
+
+                }
+
+            }
 
         }
 
@@ -1690,31 +1761,87 @@ server.on("connection", (socket) => {
 
     function blueWin(roomId) {
 
-        console.log("青が逃げ切りました！");
+        if (rooms[roomId].blueWinTrue === false) {
 
-        if (rooms[roomId].redCounter !== true && rooms[roomId].blueCounter !== true) {
+            rooms[roomId].blueWinTrue = true;
 
-            console.log("blueWin");
+            console.log("青が逃げ切りました！");
 
-            rooms[roomId].player.forEach((player) => {
+            if (rooms[roomId].redCounter !== true && rooms[roomId].blueCounter !== true) {
 
-                player.send(JSON.stringify({
-                    type: "blueWin"
-                }));
+                console.log("blueWin");
 
-            });
+                rooms[roomId].blueWinNumber++;
 
-        } else {
+                const blueWinNumber = rooms[roomId].blueWinNumber;
+                const redWinNumber = rooms[roomId].redWinNumber;
 
-            console.log("redWin");
+                console.log("redWinNumber =", redWinNumber, "blueWinNumber =", blueWinNumber);
 
-            rooms[roomId].player.forEach((player) => {
+                if (blueWinNumber === 2) {
 
-                player.send(JSON.stringify({
-                    type: "redWin"
-                }));
+                    rooms[roomId].player.forEach((player) => {
 
-            });
+                        player.send(JSON.stringify({
+                            type: "blueVictory",
+                            blueWinNumber: blueWinNumber,
+                            redWinNumber: redWinNumber
+                        }));
+
+                    });
+
+                } else {
+
+                    rooms[roomId].player.forEach((player) => {
+
+                        player.send(JSON.stringify({
+                            type: "blueWin",
+                            blueWinNumber: blueWinNumber,
+                            redWinNumber: redWinNumber
+                        }));
+
+                    });
+
+                }
+
+            } else {
+
+                console.log("redWin");
+
+                rooms[roomId].redWinNumber++;
+
+                const redWinNumber = rooms[roomId].redWinNumber;
+                const blueWinNumber = rooms[roomId].blueWinNumber;
+
+                console.log("redWinNumber =", redWinNumber, "blueWinNumber =", blueWinNumber);
+
+                if (redWinNumber === 2) {
+
+                    rooms[roomId].player.forEach((player) => {
+
+                        player.send(JSON.stringify({
+                            type: "redVictory",
+                            redWinNumber: redWinNumber,
+                            blueWinNumber: blueWinNumber
+                        }));
+
+                    });
+
+                } else {
+
+                    rooms[roomId].player.forEach((player) => {
+
+                        player.send(JSON.stringify({
+                            type: "redWin",
+                            redWinNumber: redWinNumber,
+                            blueWinNumber: blueWinNumber
+                        }));
+
+                    });
+
+                }
+
+            }
 
         }
 
