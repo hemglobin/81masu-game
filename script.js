@@ -455,6 +455,10 @@ socket.addEventListener("message", (event) => {
         blue5th = "";
         blue6th = "";
 
+        redCommands.textContent = "";
+
+        blueCommands.textContent = "";
+
         red.style.display = "none";
 
         blue.style.display = "none";
