@@ -876,6 +876,8 @@ socket.addEventListener("message", (event) => {
         blueFinish.style.display = "none";
         redFinish.style.display = "none";
 
+        oneMore.style.display = "none";
+
         updataButton(false);
     }
 
